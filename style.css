@@ -1,0 +1,175 @@
+:root {
+  --ink: #221a24;
+  --forest: #14201c;
+  --gold: #fbe798;
+  --paper: #ffffff;
+  --mist: #f0f0ee;
+  --hazel: #c78a45;
+  --plum: #3a1f3d;
+  --line: #d8d6d2;
+  --font-head: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Karla", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--hazel); outline-offset: 3px; }
+
+h1, h2 { font-family: var(--font-head); line-height: 1.05; margin: 0 0 0.5em; }
+
+/* Toppmeny */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.9rem clamp(1rem, 4vw, 3rem);
+  background: var(--forest);
+  color: var(--gold);
+}
+.brand { display: block; text-decoration: none; }
+.brand img { display: block; height: 4rem; width: auto; }
+.topbar nav { display: flex; gap: 1.5rem; }
+.topbar nav a { text-decoration: none; }
+.topbar nav a:hover { text-decoration: underline; }
+
+/* Startyta: två färgfält */
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; }
+.panel {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: clamp(2rem, 6vw, 5rem);
+}
+.panel h1, .panel h2 { font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 800; letter-spacing: -0.03em; }
+.nuts { background: var(--hazel); color: var(--ink); }
+.intense { background: var(--plum); color: #fff; }
+.pack {
+  display: block;
+  height: clamp(18rem, 34vw, 28rem);
+  width: auto;
+  max-width: 100%;
+  margin-bottom: 1.75rem;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.taste { max-width: 26ch; font-size: 1.3rem; margin: 0 0 1.5rem; }
+
+.facts { margin: 0 0 2rem; display: grid; gap: 0.35rem; }
+.facts div { display: flex; gap: 1rem; border-bottom: 1px solid currentColor; padding-bottom: 0.35rem; min-width: min(20rem, 100%); }
+.facts dt { font-weight: 700; min-width: 7rem; }
+.facts dd { margin: 0; }
+
+/* Knappar */
+.btn {
+  display: inline-block; padding: 0.8rem 1.5rem;
+  font: 700 1rem var(--font-body);
+  text-decoration: none; cursor: pointer;
+  background: var(--paper); color: var(--ink);
+  border: 2px solid var(--paper); border-radius: 999px;
+}
+.nuts .btn { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn:hover { opacity: 0.85; }
+.btn.dark { background: var(--plum); color: #fff; border-color: var(--plum); margin-top: 1rem; }
+
+/* Textsektioner */
+.about, .order, .contact, .privacy {
+  width: min(100% - 2rem, 46rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) 0;
+}
+.about h2, .order h2, .contact h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.lead { font-size: 1.15rem; }
+.order { border-top: 1px solid var(--line); }
+.contact { border-top: 1px solid var(--line); }
+.contact ul { list-style: none; padding: 0; }
+.privacy { border-top: 1px solid var(--line); font-size: 0.95rem; }
+.privacy h2 { font-size: 1.3rem; }
+
+/* Formulär */
+fieldset { border: 0; padding: 0; margin: 0 0 2rem; display: grid; gap: 1rem; }
+legend { font-family: var(--font-head); font-weight: 600; font-size: 1.25rem; padding: 0; margin-bottom: 0.75rem; }
+label { display: grid; gap: 0.3rem; font-weight: 700; }
+input, textarea {
+  font: 400 1rem var(--font-body);
+  padding: 0.65rem 0.75rem;
+  border: 1.5px solid var(--ink); border-radius: 6px;
+  background: var(--paper); color: var(--ink);
+  width: 100%;
+}
+.check { display: flex; gap: 0.75rem; align-items: flex-start; font-weight: 400; }
+.check input { width: auto; margin-top: 0.35rem; }
+.hidden { display: none; }
+
+/* Sidfot */
+footer { background: var(--mist); padding: 2rem clamp(1rem, 4vw, 3rem); font-size: 0.95rem; }
+footer p { margin: 0.2rem 0; }
+
+/* Mobil */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .panel { padding: 3rem 1.5rem; }
+  .topbar nav { gap: 1rem; font-size: 0.95rem; }
+  .brand img { height: 3rem; }
+}
+
+/* Innehållssektioner */
+.wrap {
+  width: min(100% - 2rem, 52rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) 0;
+  border-top: 1px solid var(--line);
+}
+.wrap h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.wrap h3 { font-family: var(--font-head); font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+.wrap h4 { font-family: var(--font-head); font-size: 1.2rem; margin: 0; }
+#sortiment { border-top: 0; }
+
+.values {
+  list-style: none; margin: 0 auto; padding: 2.5rem 0 0;
+  width: min(100% - 2rem, 62rem);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  font-family: var(--font-head); font-weight: 600; font-size: 1.25rem;
+}
+
+.sort { display: grid; gap: 2.5rem; margin-top: 2rem; }
+.sort h3 { margin-top: 0; }
+.sort article { padding-left: 1.25rem; border-left: 8px solid var(--hazel); }
+.sort .s-intense { border-left-color: var(--plum); }
+.spec { display: grid; grid-template-columns: 8rem 1fr; gap: 0.4rem 1rem; margin: 1rem 0 0; }
+.spec dt { font-weight: 700; }
+.spec dd { margin: 0; }
+
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.8rem 0.5rem; border-bottom: 1px solid var(--line); text-align: left; }
+th:last-child, td:last-child { text-align: right; font-weight: 700; }
+.terms, .benefits, .plain { padding-left: 1.2rem; }
+.terms li, .benefits li { margin-bottom: 0.4rem; }
+.plain { list-style: none; padding: 0; }
+
+.founders { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.role { font-weight: 700; margin: 0.2rem 0 0.75rem; }
+
+@media (max-width: 760px) {
+  .values, .founders { grid-template-columns: 1fr; }
+  .spec { grid-template-columns: 1fr; gap: 0; }
+  .spec dd { margin-bottom: 0.75rem; }
+  .topbar nav { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+/* Bildband */
+.banner { margin: 2.5rem 0 0; }
+.banner img {
+  display: block; width: 100%;
+  height: clamp(18rem, 52vw, 38rem);
+  object-fit: cover; object-position: 65% 50%;
+}
